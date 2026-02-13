@@ -3,21 +3,35 @@ import React, { Component } from "react";
 import Navbar from "./components/Navbar";
 import News from "./components/News";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import LoadingBar from "react-top-loading-bar";
 
 export default class App extends Component {
+  pagesize = 5;
+  state = {
+    progress:0
+  }
+  setProgress=(progress) => {
+    this.setState({progress: progress})
+  }
   render() {
     return (
       <div>
         <Router>
           <Navbar />
+          <LoadingBar
+            height={3}
+            color="#f11946"
+            progress={this.state.progress}
+            // onLoaderFinished={() => setProgress(0)}
+          />
           <Routes>
             <Route
               exact
               path="/"
               element={
-                <News
+                <News setProgress={this.setProgress} 
                   key="science"
-                  pageSize={5}
+                  pageSize={this.pagesize}
                   country="us"
                   category="science"
                 />
@@ -27,9 +41,9 @@ export default class App extends Component {
               exact
               path="/"
               element={
-                <News
+                <News setProgress={this.setProgress} 
                   key="general"
-                  pageSize={5}
+                  pageSize={this.pagesize}
                   country="us"
                   category="General"
                 />
@@ -39,9 +53,9 @@ export default class App extends Component {
               exact
               path="/"
               element={
-                <News
+                <News setProgress={this.setProgress} 
                   key="science"
-                  pageSize={5}
+                  pageSize={this.pagesize}
                   country="us"
                   category="science"
                 />
@@ -51,9 +65,9 @@ export default class App extends Component {
               exact
               path="/business"
               element={
-                <News
+                <News setProgress={this.setProgress} 
                   key="business"
-                  pageSize={5}
+                  pageSize={this.pagesize}
                   country="us"
                   category="business"
                 />
@@ -63,9 +77,9 @@ export default class App extends Component {
               exact
               path="/entertainment"
               element={
-                <News
+                <News setProgress={this.setProgress} 
                   key="entertainment"
-                  pageSize={5}
+                  pageSize={this.pagesize}
                   country="us"
                   category="entertainment"
                 />
@@ -75,9 +89,9 @@ export default class App extends Component {
               exact
               path="/health"
               element={
-                <News
+                <News setProgress={this.setProgress} 
                   key="health"
-                  pageSize={5}
+                  pageSize={this.pagesize}
                   country="us"
                   category="health"
                 />
@@ -87,9 +101,9 @@ export default class App extends Component {
               exact
               path="/science"
               element={
-                <News
+                <News setProgress={this.setProgress} 
                   key="science"
-                  pageSize={5}
+                  pageSize={this.pagesize}
                   country="us"
                   category="science"
                 />
@@ -99,9 +113,9 @@ export default class App extends Component {
               exact
               path="/sports"
               element={
-                <News
+                <News setProgress={this.setProgress} 
                   key="sports"
-                  pageSize={5}
+                  pageSize={this.pagesize}
                   country="us"
                   category="sports"
                 />
@@ -111,9 +125,9 @@ export default class App extends Component {
               exact
               path="/technology"
               element={
-                <News
+                <News setProgress={this.setProgress} 
                   key="technology"
-                  pageSize={5}
+                  pageSize={this.pagesize}
                   country="us"
                   category="technology"
                 />
